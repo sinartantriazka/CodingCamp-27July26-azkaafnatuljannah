@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== TOP BAR ===== -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <span id="greeting-text">Good morning!</span>
+      <span id="name-display" class="name-display"></span>
+    </div>
+    <div class="topbar__center">
+      <div id="clock" class="clock">00:00:00</div>
+      <div id="date-display" class="date-display"></div>
+    </div>
+    <div class="topbar__right">
+      <button id="theme-toggle" class="btn btn--icon" title="Toggle dark/light mode">🌙</button>
+      <button id="name-edit-btn" class="btn btn--icon" title="Set your name">✏️</button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN GRID ===== -->
+  <main class="dashboard">
+
+    <!-- FOCUS TIMER -->
+    <section class="card timer-card">
+      <h2 class="card__title">⏱ Focus Timer</h2>
+      <div class="timer__display" id="timer-display">25:00</div>
+      <div class="timer__duration">
+        <label for="timer-minutes">Duration (min):</label>
+        <input type="number" id="timer-minutes" min="1" max="120" value="25" />
+        <button class="btn btn--sm" id="timer-set-btn">Set</button>
+      </div>
+      <div class="timer__controls">
+        <button class="btn btn--primary" id="timer-start">▶ Start</button>
+        <button class="btn btn--secondary" id="timer-stop">⏸ Stop</button>
+        <button class="btn btn--ghost" id="timer-reset">↺ Reset</button>
+      </div>
+      <p class="timer__session" id="timer-session-label"></p>
+    </section>
+
+    <!-- TO-DO LIST -->
+    <section class="card todo-card">
+      <h2 class="card__title">📝 To-Do List</h2>
+
+      <div class="todo__input-row">
+        <input type="text" id="todo-input" placeholder="Add a new task…" maxlength="120" />
+        <button class="btn btn--primary" id="todo-add-btn">Add</button>
+      </div>
+
+      <div class="todo__toolbar">
+        <span class="todo__count" id="todo-count">0 tasks</span>
+        <div class="todo__sort">
+          <label for="sort-select">Sort:</label>
+          <select id="sort-select">
+            <option value="default">Default</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+            <option value="done">Done last</option>
+          </select>
+        </div>
+      </div>
+
+      <ul class="todo__list" id="todo-list"></ul>
+    </section>
+
+    <!-- QUICK LINKS -->
+    <section class="card links-card">
+      <h2 class="card__title">🔗 Quick Links</h2>
+
+      <div class="links__input-row">
+        <input type="text" id="link-name-input" placeholder="Label" />
+        <input type="url" id="link-url-input" placeholder="https://…" />
+        <button class="btn btn--primary" id="link-add-btn">Add</button>
+      </div>
+
+      <ul class="links__list" id="links-list"></ul>
+    </section>
+
+  </main>
+
+  <!-- ===== NAME MODAL ===== -->
+  <div class="modal-overlay" id="name-modal" hidden>
+    <div class="modal">
+      <h3>What's your name?</h3>
+      <input type="text" id="name-input" placeholder="Enter your name…" maxlength="40" />
+      <div class="modal__actions">
+        <button class="btn btn--primary" id="name-save-btn">Save</button>
+        <button class="btn btn--ghost" id="name-cancel-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
